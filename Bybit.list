@@ -1,0 +1,4 @@
+# Bybit domain routing rules for Quantumult X
+# Apex domain and all subdomains
+host,bybit.com,Bybit
+host-suffix,bybit.com,Bybit
