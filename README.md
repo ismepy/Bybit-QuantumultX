@@ -27,13 +27,13 @@ This filter routes matching domains directly to your existing `Bybit` policy gro
 
 ## 3. Policy icon
 
-The included `bybit.svg` uses the orange standalone “I” mark from Bybit's current visual identity. Bybit's official Press page provides the current wordmark, and its 2026 brand announcement describes the orange “I” as a standalone brand mark.
+Bybit's official 2026 brand announcement describes the orange “I” from its wordmark as a standalone brand mark. The included `bybit.svg` is a simplified icon based on that description, not an original SVG/PNG downloaded from Bybit's official brand-asset package.
 
 ## Included files
 
 - `Bybit.list` — domain routing rules.
 - `Bybit.conf` — ready-to-copy remote filter entry.
-- `bybit.svg` — policy icon.
+- `bybit.svg` — simplified policy icon based on the current orange “I” brand mark.
 
 ## Notes
 
