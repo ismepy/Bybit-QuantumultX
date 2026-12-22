@@ -2,41 +2,39 @@
 
 Bybit domain routing rules for Quantumult X.
 
-## 1. Add the remote filter
+## What this configuration does
 
-Add this remote filter URL in Quantumult X:
+- Creates a manual-selection policy group named `Bybit`.
+- Automatically includes all proxy nodes whose **node names contain「台湾」**.
+- Lets you manually choose a Taiwan node inside the `Bybit` group.
+- Routes `bybit.com` and its subdomains through the selected node.
 
-`https://raw.githubusercontent.com/ismepy/Bybit-QuantumultX/main/Bybit.list`
+## Import
 
-Use these settings:
-- Tag: `Bybit`
-- Force Policy: `Bybit`
-- Update interval: 86400 seconds
+Import this configuration file:
 
-Or add this line under `[filter_remote]` in your main configuration:
+`https://raw.githubusercontent.com/ismepy/Bybit-QuantumultX/main/Bybit.conf`
+
+The configuration contains both the `[policy]` group and the `[filter_remote]` rule subscription.
+
+## Policy matching
+
+The policy is defined as:
 
 ```ini
-https://raw.githubusercontent.com/ismepy/Bybit-QuantumultX/main/Bybit.list, tag=Bybit, force-policy=Bybit, update-interval=86400, opt-parser=true, enabled=true
+static=Bybit, server-tag-regex=台湾, img-url=https://raw.githubusercontent.com/ismepy/Bybit-QuantumultX/main/bybit.svg
 ```
 
-## 2. Use your existing Bybit policy group
-
-This filter routes matching domains directly to your existing `Bybit` policy group.
-
-**Do not add another `static=Bybit` policy.** Your `Bybit` policy group is already defined in your main configuration, so creating another group with the same name is unnecessary and may cause a naming conflict.
-
-## 3. Policy icon
-
-Bybit's official 2026 brand announcement describes the orange “I” from its wordmark as a standalone brand mark. The included `bybit.svg` is a simplified icon based on that description, not an original SVG/PNG downloaded from Bybit's official brand-asset package.
+`server-tag-regex=台湾` matches node names containing the text「台湾」. It does not match a policy group named「台湾」. Newly added nodes with matching names can be included automatically.
 
 ## Included files
 
-- `Bybit.list` — domain routing rules.
-- `Bybit.conf` — ready-to-copy remote filter entry.
-- `bybit.svg` — simplified policy icon based on the current orange “I” brand mark.
+- `Bybit.conf` — policy group and remote filter configuration.
+- `Bybit.list` — Bybit domain routing rules.
+- `bybit.svg` — current repository icon asset.
 
 ## Notes
 
-- The rules match `bybit.com` and its subdomains.
-- This is a domain-based routing list; it does not hard-code IP addresses.
-- Other Bybit service domains outside `bybit.com`, if needed, should be added only after verification.
+- The node filter is based on node names, not subscription/resource names.
+- Local nodes defined under `[server_local]` may not be matched by `server-tag-regex`.
+- If no node name contains「台湾」, the policy group may have no usable candidates.
