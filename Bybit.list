@@ -1,6 +1,4 @@
 # NAME: Bybit
-# DESCRIPTION: Route Bybit domains through the Bybit policy.
-# HOST: 1
-# HOST-SUFFIX: 1
+# DESCRIPTION: Route Bybit domains to the Bybit policy.
 HOST,bybit.com,Bybit
 HOST-SUFFIX,bybit.com,Bybit
