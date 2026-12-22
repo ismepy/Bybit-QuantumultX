@@ -1,24 +1,30 @@
 # Bybit Quantumult X Filter
 
-A standalone remote filter for Bybit domains.
+## 1. Add the standalone Bybit filter
 
-## Import this one filter
+Add this remote filter URL in Quantumult X:
 
 `https://raw.githubusercontent.com/ismepy/Bybit-QuantumultX/main/Bybit.list`
 
-Or use the equivalent `Bybit.conf` URL if you prefer the original filename.
+It routes `bybit.com` and its subdomains to the policy named `Bybit`.
 
-## What it does
+## 2. Automatically collect Taiwan-named nodes
 
-- Matches `bybit.com` and all its subdomains.
-- Sends matching traffic to the Quantumult X policy named `Bybit`.
-- No icon configuration is included.
+Quantumult X requires policy definitions to live in the main configuration under `[policy]`; a remote `.list` filter cannot create a policy group.
 
-The `Bybit` policy must exist in your Quantumult X configuration. Its candidate nodes should be the Taiwan nodes you want to use. A remote filter file can select a policy by name, but cannot itself create a policy group or dynamically build its candidate list from node names; that node selection belongs in `[policy]`.
+Add this one line under the existing `[policy]` section. Do not add a second `[policy]` header:
 
-## Rule format
+```ini
+static=Bybit, server-tag-regex=台湾
+```
+
+This creates a manual-selection policy named `Bybit` and automatically includes nodes whose node names contain「台湾」. You can then manually choose one of those matched nodes. Newly added nodes with matching names are included automatically.
+
+## Rules
 
 ```ini
 HOST,bybit.com,Bybit
 HOST-SUFFIX,bybit.com,Bybit
 ```
+
+No icon configuration is used.
